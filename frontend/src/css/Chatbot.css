@@ -1,0 +1,91 @@
+.bot_heading{
+  text-align: center;
+}
+.chat-container {
+  max-width: 100%;
+  margin: 0 auto;
+  height: auto;
+  overflow-y: auto;
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #ccc;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+  max-height: 60vh;
+}
+
+.chat-message-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-message.left {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 5px;
+}
+
+.chat-message.right {
+  align-self: flex-end;
+  display: flex;
+  flex-direction: row-reverse;
+  margin-bottom: 5px;
+}
+
+.bubble {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 18px;
+  position: relative;
+  font-size: 15px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  max-width: 100%;
+  white-space: pre-wrap;
+}
+
+/* Patient and Doctor Bubble Colors */
+.patient-bubble {
+  background-color: #ffffff;
+  color: #000;
+  border: 1px solid #ccc;
+}
+
+.doctor-bubble {
+  background-color: #dcf8c6;
+  color: #000;
+}
+
+/* Optional: Prevent stretching full width */
+.chat-message.left,
+.chat-message.right {
+  max-width: 100%;
+}
+
+
+/* Add tail to speech bubbles */
+.patient-bubble::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -10px;
+  width: 0;
+  height: 0;
+  border-top: 10px solid #ffffff;
+  border-left: 10px solid transparent;
+}
+
+.doctor-bubble::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -10px;
+  width: 0;
+  height: 0;
+  border-top: 10px solid #dcf8c6;
+  border-right: 10px solid transparent;
+}
